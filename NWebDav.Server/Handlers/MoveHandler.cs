@@ -155,7 +155,7 @@ public class MoveHandler : IRequestHandler
             // Delete the source collection
             var deleteResult = await sourceCollection.DeleteItemAsync(moveItem.Name, cancellationToken).ConfigureAwait(false);
             if (deleteResult != DavStatusCode.Ok)
-                errors.AddResult(subBaseUri, newCollectionResult.Result);
+                errors.AddResult(subBaseUri, deleteResult);
         }
         else
         {

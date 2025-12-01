@@ -70,7 +70,7 @@ public sealed class DiskStoreCollection : IStoreCollection
         var destinationPath = Path.Combine(FullPath, name);
 
         // Check if the file can be overwritten
-        if (File.Exists(name) && !overwrite)
+        if (File.Exists(destinationPath) && !overwrite)
             return new StoreItemResult(DavStatusCode.PreconditionFailed);
 
         try

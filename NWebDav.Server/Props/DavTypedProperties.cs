@@ -318,7 +318,7 @@ public abstract class DavInt64<TEntry> : DavTypedProperty<TEntry, long> where TE
     private class Int64Converter : IConverter
     {
         public object ToXml(long value) => value.ToString(CultureInfo.InvariantCulture);
-        public long FromXml(object value) => int.Parse(value.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture);
+        public long FromXml(object value) => long.Parse(value.ToString()!, NumberStyles.Integer, CultureInfo.InvariantCulture);
     }
 
     public static IConverter TypeConverter { get; } = new Int64Converter();
